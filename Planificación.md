@@ -3,6 +3,7 @@
 * Actualizar README.md en base a los comentarios de corrección.
 * Generar página en la Wiki que incluya la planificación del proyecto.
 * Presentar  la tercera versión del modelo de clases del proyecto, corregido y simplificado en base a los comentarios de corrección.
+* Acoplar Travis CI al proyecto para su posterior uso con las pruebas.
 
 # _21 Enero, 2019_
 
