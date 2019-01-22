@@ -1,3 +1,5 @@
+# _11 Enero, 2019_
+
 Tomando como base el primer modelo conceptual que se ha diseñado _(1_Modelo_Conceptual.pdf)_, se definen en esta sección las cuatro clases principales que modelan el problema, junto con una breve explicación de cada una de ellas.
 
 Estas anotaciones deben tomarse como un primer acercamiento a la comprensión del problema, y no como algo definitivo e invariable en el transcurso del proyecto. En páginas posteriores dicha comprensión inicial será modificada, replanteada e incluso completada con la actualización del modelo aplicando patrones de diseño.
