@@ -1,6 +1,8 @@
+# _11 Enero, 2019_
+
 Antes de empezar a desgranar el modelado UML, es preciso refrescar los principios SOLID para comprender mejor nuestra línea de desarrollo, y el por qué de las decisiones de diseño que se han tomado.
 
-# Principios _SOLID_
+##  Principios _SOLID_
 
 
 ### Principio de responsabilidad única _(Single responsibility principle)_
@@ -14,7 +16,7 @@ La noción de que _“muchas interfaces cliente específicas son mejores que una
 ### Principio de inversión de la dependencia _(Dependency inversion principle)_
 La noción de que se debe _“depender de abstracciones, no depender de implementaciones”_.
 
-# Modelo
+##  Modelo
 
 De un vistazo, claramente se puede apreciar que el modelo se compone, de arriba a a abajo, de varios niveles. En cada uno de estos niveles hay, o bien un patrón que hemos aplicado, o el modelo de clases necesario para representar la idea del proyecto. Vamos a ir desglosando en el mismo orden.
 
@@ -49,10 +51,10 @@ Nos explayaremos un poco más en cada uno de estos puntos ahora.
 
 ***
 
-## El Composite
+### El Composite
 
 <p align="center">
-<img src="https://github.com/nicruireq/Sistema-de-recompensas/blob/master/Modelos/CompositeExample.jpg?raw=true">
+<img src="https://github.com/pablopastormunoz/SistemaRecompensas/blob/master/Modelos/CompositeExample.jpg?raw=true">
 </p>
 
 _Un menú se compone de opciones, las cuales a su vez pueden ser otro menú._
@@ -77,10 +79,10 @@ Todos los menús están preparados para que, si algún día estos cambiaran o cr
 
 Además, como todos los menús del Composite aplican la misma interfaz, todos son sustituibles por sus subclases y funcionarían en un mismo contexto (**ayudando a cumplir o favorecer _LSP_**).
 
-## La Factoría
+### La Factoría
 
 <p align="center">
-<img src="https://github.com/nicruireq/Sistema-de-recompensas/blob/master/Modelos/FactoriaExample.jpg?raw=true">
+<img src="https://github.com/pablopastormunoz/SistemaRecompensas/blob/master/Modelos/FactoriaExample.jpg?raw=true">
 </p>
 
 La factoría tiene sentido en el momento en el que cada menú compuesto va a componerse de diferentes objetos de tipo _iMenu_ entre todo el catálogo posible que tenemos. Por tanto, se define una interfaz que van a implementar el resto de clases que representan a todos los menús que podemos tener. 
@@ -93,10 +95,10 @@ Para finalizar con el Factory, se añade una dependencia respecto a la interfaz 
 
 Es cierto que acaban quedando muchas clases que depeden de la interfaz _FactoriaMenu_, pero esto **favorece el ISP **en el sentido de que no tenemos una única clase usando la interfaz FactoriaMenu para crear cualquier tipo de menú que tengamos, a base de estructuras condicionales o switch case. Dividimos la responsabilidad de crear los diferentes menús en diferentes factorías concretas, pero a la vez homogeneizando todo mediante una interfaz común.
 
-## El Command
+### El Command
 
 <p align="center">
-<img src="https://github.com/nicruireq/Sistema-de-recompensas/blob/master/Modelos/CommandExample.jpg?raw=true">
+<img src="https://github.com/pablopastormunoz/SistemaRecompensas/blob/master/Modelos/CommandExample.jpg?raw=true">
 </p>
 
 La idea del _Command_ es pasar un mensaje como un objeto, y que éste objeto se encargue de hacer una función en concreto. Por tanto, se define una interfaz _Command_ con un método _execute()_. Ésta interfaz será la que se implemente y “haga el trabajo sucio” para que los menús finales no tengan dos responsabilidades, la de mostrarse y la de ejecutar acciones sobre los objetos _Videojuego, DLC, Jugador, y Recompensa_. 
@@ -111,10 +113,10 @@ Y para finalizar,** cumplimos también DIP **trazando dependencias hacia las int
 
 Además, cada menú final (último nivel de la jerarquía) tiene su dependencia con el tipo específico de _Command_ que usa y con ningún otro, ya que el resto de tipos no les interesa.
 
-## El Iterador
+### El Iterador
 
 <p align="center">
-<img src="https://github.com/nicruireq/Sistema-de-recompensas/blob/master/Modelos/IteratorExample.jpg?raw=true">
+<img src="https://github.com/pablopastormunoz/SistemaRecompensas/blob/master/Modelos/IteratorExample.jpg?raw=true">
 </p>
 
 La manera estandarizada de recorrer colecciones sin mostrar la representación interna de las mismas es con iteradores. Tener iteradores permite además dividir las responsabilidades, ya que de lo contrario una colección podría encargarse de aglutinar las responsabilidades de almacenamiento y recorrido. En este aspecto, el uso de iteradores **favorece que se cumpla el SRP**.
@@ -123,7 +125,7 @@ A su vez, instancias concretas que implementan la interfaz _Iterador_ que hemos 
 
 Es cierto que _Java_ ya incorpora su propia librería de clase Iterator para ahorrar todo este trabajo de diseño, pero usarla directamente no implicaba que estuviéramos comprendiendo el patrón, así que hemos diseñado y adaptado la estructura del patrón _Iterador_ a nuestro modelo de clases.
 
-## Clases Modificadas
+### Clases Modificadas
 
 Ha sufrido una evolución considerable desde la versión primitiva:
 
