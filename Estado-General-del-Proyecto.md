@@ -1,4 +1,4 @@
-## _14 de Enero de 2019_
+# _14 de Enero de 2019_
 
 Puedo decir que el modelado con patrones propuesto en un principio lo considero correcto, y se mantiene más o menos estable, aunque sigue siendo susceptible a cambios. 
 
