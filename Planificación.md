@@ -1,3 +1,7 @@
+# _23 Enero, 2019_
+
+* Reimplementar el código que hay en el repositorio en base al nuevo modelo de clases y patrones.
+
 # _22 Enero, 2019_
 
 * Actualizar README.md en base a los comentarios de corrección.
