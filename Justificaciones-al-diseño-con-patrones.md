@@ -1,6 +1,76 @@
+# _23 Enero, 2019_
+
+En base a los comentarios de corrección, se ha estudiado una mejor versión del modelo de clases para el proyecto. Se ha tratado de buscar simplificar los diferentes elementos que conformaban la versión anterior, así como centrarnos más en pulir los detalles de los patrones fijándonos mucho en los diagramas originales de los mismos. 
+
+Además de esto, se han llevado a cabo otra serie de modificaciones menores que reduzcan aún más la complicación del problema. 
+
+Trataremos de exponer los cambios llevados a cabo, y el por qué de los mismos.
+
+##  Modelo
+
+El cambio principal del modelo a simple vista es la reducción del número de clases. Un Composite mal aplicado empezaba a generar multitud de clases para un problema que no requiere tanto, y violábamos con ello el principio _OCP_ al posibilitar al cliente que cambios futuros en la estructura del Composite pudieran afectar su código.
+
+Reducir el número de clases del Composite nos ha llevado también a reducir el número de clases de la Factoría, ya que tampoco son necesarios tantos subtipos en el modelado.
+
+También se puede apreciar la reducción en los elementos de tipo Command, obligando a que el método execute() requiera de más que una única acción en su ejecución.
+
+Otro cambio importante reside en las colecciones de datos. Se ha diseñado una estructura totalmente nueva, basada en la clase List, ya que trabajar con vectores de objetos resultará demasiado tedioso en cuanto se empiece a implementar, y el tiempo para experimentar a estas alturas no abunda. 
+
+La aplicación del patrón Iterator también se adapta al uso de objetos de clase List, y de manera general se han actualizado los nombres de las clases y los métodos al castellano, ya que antes había un _mix_ español/inglés que no me hacía mucha gracia.
+
+Se han eliminado las interfaces _PlayableContent_, _iDLC_, _iJugador_, _iVideojuego_ e _iRecompensa_ porque carecían de mucho sentido al almacenar sólo los getters. No eran interfaces realmente necesarias, al menos tal como he definido yo el proyecto en base a los patrones elegidos y las estructuras de datos diseñadas.
+
+Se han corregido los parámetros de algunos métodos del modelo de clases, para ajustarlo a la posterior implementación.
+
+##  El Nuevo Composite
+
+Ahora poco tiene que ver con lo anterior:
+
+<p align="center">
+<img src="https://github.com/pablopastormunoz/SistemaRecompensas/blob/master/Modelos/newComposite.jpg?raw=true">
+</p>
+
+Se define una interfaz _iMenu_ que es la que el cliente conoce, con un método _mostrar()_ el cual se encargará de mostrar las diferentes opciones para ejecutar. Dichas opciones, en caso de ser un menú compuesto, se definen como objetos iMenú que conforman el agregado. Podemos encontrar métodos privados para añadir, quitar y obtener la opción que deseemos. Como esta estructura de opciones sólo tiene sentido en los menús compuestos, se decide implementarla sólo en ellos por seguridad, para que el cliente no pueda modificar las listas de opciones ya que no es lo que queremos. 
+
+Podríamos haber incluido esto en la interfaz y así ganaríamos transparencia, pero guardar listas de opciones en los menús que son hoja no tendría sentido, ya que no van a usarse.
+
+##  La Nueva Factoría (de menús)
+
+La Factoría es de lo que menos ha cambiado. Simplemente se han eliminado clases redundantes, y se ha señalado en el modelado la dependencia existente entre una factoría concreta y el producto concreto que crea, con el fin de ser lo más preciso posible a los modelos originales de los patrones.
+
+<p align="center">
+<img src="https://github.com/pablopastormunoz/SistemaRecompensas/blob/master/Modelos/newFactory.jpg?raw=true">
+</p>
+
+##  El Nuevo Command
+
+<p align="center">
+<img src="https://github.com/pablopastormunoz/SistemaRecompensas/blob/master/Modelos/newCommand.jpg?raw=true">
+</p>
+
+Puede verse ahora cómo el Command ha evolucionado y se vuelve más genérico, en el sentido de que no necesitamos tantos Command ni tantos submenús para el cometido del proyecto.
+
+Apréciese que los menús que son hoja (menús finales) actúan como _invocadores_ del objeto Command que realizará acciones concretas sobre los objetos.
+
+Para cada tipo concreto de Command, se ha señalado la dependencia existente con las clases _receptoras_ con las que trabaja, es decir, aquellas clases sobre las que ejecutan alguna acción.
+
+##  El Nuevo Iterator
+
+El Iterator se actualiza y se adapta a la nueva interfaz _Coleccion_ diseñada, usando objetos de clase List para tener mejor control sobre los objetos que contienen las diferentes colecciones. Apréciese la relación _crea_ entre las diferentes colecciones concretas y su iterador específico.
+
+<p align="center">
+<img src="https://github.com/pablopastormunoz/SistemaRecompensas/blob/master/Modelos/newIterator.jpg?raw=true">
+</p>
+
+## Resumen
+
+Básicamente, hemos intentado con esta evolución respetar los principios _SOLID_ que ya considerábamos que cumplíamos en la anterior versión del modelo, sólo que dándole media vuelta de tuerca más, eliminando elementos redundantes e innecesarios, y afinando más el modelado original de cada patrón para que todo resulte más correcto.
+
 # _11 Enero, 2019_
 
 Antes de empezar a desgranar el modelado UML, es preciso refrescar los principios SOLID para comprender mejor nuestra línea de desarrollo, y el por qué de las decisiones de diseño que se han tomado.
+
+
 
 ##  Principios _SOLID_
 
