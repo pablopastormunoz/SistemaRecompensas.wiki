@@ -1,3 +1,17 @@
+# _22 de Enero de 2019_
+
+Hoy se ha llevado a cabo un gran avance en el proyecto, aunque aún queda bastante trabajo de cara a la entrega. 
+
+Empezamos por un traslado de todo el proyecto a este nuevo repositorio, incluyendo el código (aún pendiente de reimplementar) y la actualización de la Wiki.
+
+Se generó una página de _Planificación_ en la que pueden seguirse los hitos del proyecto desde su inicio, y en la que se seguirán marcando los pasos a dar.
+
+Se sincronizó el repositorio con Travis CI, de manera que todo quede preparado para cuando sean incluidas las pruebas. Dió un poco de trabajo hacer que esto funcionara por elfichero _build.xml_, pero se acabó solucionando.
+
+Se ha terminado y presentado una nueva versión del modelado UML con patrones, y se han actualizado las _Justificaciones_ de los cambios en la Wiki para que no se pierda el planteamiento que tenemos del proyecto.
+
+Ha sido un día largo...pero productivo!
+
 # _14 de Enero de 2019_
 
 Puedo decir que el modelado con patrones propuesto en un principio lo considero correcto, y se mantiene más o menos estable, aunque sigue siendo susceptible a cambios. 
