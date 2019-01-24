@@ -1,3 +1,7 @@
+# _24 Enero, 2019_
+
+* Implementar los test de JUnit y integrar las pruebas en la configuración de Travis CI.
+
 # _23 Enero, 2019_
 
 * Reimplementar el código que hay en el repositorio en base al nuevo modelo de clases y patrones.
