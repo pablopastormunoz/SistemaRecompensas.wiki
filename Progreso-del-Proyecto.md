@@ -1,3 +1,24 @@
+# _24 de Enero de 2019_
+
+Sobrevivimos a base de café y no dormir, pero pese a los retrasos conseguimos tener una versión implementada y operativa del proyecto. Compilarlo no resulta complicado, el proyecto está desarrollado bajo _Eclipse_, y he subido al repositorio directamente la carpeta _workspace_ sobre la que he trabajado.
+
+Los retrasos han sido básicamente por falta de bagaje en el lenguaje _Java_ debido a la necesidad de aplicar funciones que no conocía, y más concretamente con las estadísticas, debido a que la manera de organizar los datos que se ha aplicado complicaba un poco obtener los datos que necesitaba para cumplir con esta parte del proyecto. Nada que un poco más de tiempo no arreglase.
+
+De hecho, esperaba tener que modificar mucho más del nuevo modelado conforme fuera codificando pero no ha sido así. Imagino que es lo que DSS trata de enseñarte, que gastar tiempo en plantear un buen diseño acaba ahorrándote tiempo, trabajo y quebraderos de cabeza después.
+
+El único cambio de importancia en el modelado fue eliminar de la interfaz _Coleccion_ los métodos encargados de añadir, eliminar y obtener elementos de las colecciones. Esto se debió a que inicialmente puse que dichos métodos recibirían un parámetro de tipo _Object_ en la interfaz, lo cual me obligaba a redefinir métodos con parámetros de tipo _Object_ en las colecciones concretas, algo que no tiene ningún sentido puesto que conocemos perfectamente el tipo de dato con el que cada colección va a trabajar. Por tanto, recolocamos sus métodos en cada una de las colecciones concretas.
+
+Otro cambio de menor importancia fue el de modificar el nombre de la interfaz _Iterator_ a _Iterador_. El motivo es que, aunque he diseñado el Patrón Iterator para las colecciones de objetos, también estoy usando la propia interfaz _Iterator_ de Java para recorrer colecciones propias del lenguaje, como son las _List_, y me originaba errores en el compilado al tener ambas el mismo nombre.
+
+El patrón _Command_ toma con este diseño un peso considerable, teniendo en cuenta que se encarga ahora de prácticamente toda la funcionalidad de la aplicación. Quizás hubiera estado bien aplicar una Factoría al _Command_ encargado de crear los objetos, pero como leí que el _FactoryMethod_ tiene sentido usarlo cuando queremos generar distintos subtipos de objetos de un tipo determinado, decidí aplicarlo mejor en la creación de menús. Porque un _Videojuego_, un _DLC_ o un _Jugador_ en el dominio del problema son objetos que comparten relaciones entre sí, pero no pertenecen a una misma familia de objetos.
+
+Con esto, todavía faltaría trabajo por terminar. Queda pendiente de momento implementar las pruebas para _JUnit_ y integrarlas en _Travis CI_, que espero me de tiempo a hacerlo de aquí a mañana. Y faltaría estudiar cómo poder mapear los objetos a tablas en una base de datos en _Java_, para poder recuperar el estado de la información al cerrar y volver a abrir el programa. Pero no me va a dar tiempo a hacer tanto de aquí a mañana.
+
+## Listado de Cambios Pendientes (Para cumplir todos los puntos del guión de prácticas)
+
+* Implementar pruebas para JUnit que sean ejecutadas sobre el código con Travis CI.
+* Aplicar una base de datos a la implementación en memoria para volverla persistente.
+
 # _22 de Enero de 2019_
 
 Hoy se ha llevado a cabo un gran avance en el proyecto, aunque aún queda bastante trabajo de cara a la entrega. 
