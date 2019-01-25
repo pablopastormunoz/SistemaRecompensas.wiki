@@ -1,6 +1,6 @@
 # _25 Enero, 2019_
 
-Presentar el proyecto en su forma definitiva.
+* Presentar el proyecto en su forma definitiva.
 
 # _24 Enero, 2019_
 
