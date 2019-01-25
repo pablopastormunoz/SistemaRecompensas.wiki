@@ -2,7 +2,7 @@
 
 Se ha implementado una TestSuite de JUnit con diversas pruebas sobre el código. Probándolas sobre Eclipse funcionan correctamente. He configurado la ejecución automática en Travis mediante un fichero _build.xml_ de Ant que Eclipse puede generar automáticamente para ahorrarnos trabajo. Además, se ha incluido una carpeta _lib_ dentro del proyecto con las librerías de JUnit 4.12, ya que Ant las necesita en Travis de forma local para poder ejecutar las pruebas.
 
-Con esto doy por concluido el trabajo en el proyecto. Ha faltado tiempo para pasar la implementación en memoria a una versión persistente, pero estoy contento con el trabajo realizado.
+Con esto doy por concluido el trabajo en el proyecto. Ha faltado tiempo para pasar la implementación en memoria a una versión persistente, pero estoy contento con el trabajo realizado. Creía que iba a conseguir bastante menos con el tiempo que me quedaba.
 
 ## Listado de Cambios Pendientes (Para cumplir todos los puntos del guión de prácticas)
 
