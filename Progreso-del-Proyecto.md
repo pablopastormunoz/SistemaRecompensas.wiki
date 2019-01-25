@@ -1,3 +1,13 @@
+# _25 de Enero de 2019_
+
+Se ha implementado una TestSuite de JUnit con diversas pruebas sobre el código. Probándolas sobre Eclipse funcionan correctamente. He configurado la ejecución automática en Travis mediante un fichero _build.xml_ de Ant que Eclipse puede generar automáticamente para ahorrarnos trabajo. Además, se ha incluido una carpeta _lib_ dentro del proyecto con las librerías de JUnit 4.12, ya que Ant las necesita en Travis de forma local para poder ejecutar las pruebas.
+
+Con esto doy por concluido el trabajo en el proyecto. Ha faltado tiempo para pasar la implementación en memoria a una versión persistente, pero estoy contento con el trabajo realizado.
+
+## Listado de Cambios Pendientes (Para cumplir todos los puntos del guión de prácticas)
+
+* Aplicar una base de datos a la implementación en memoria para volverla persistente.
+
 # _24 de Enero de 2019_
 
 Sobrevivimos a base de café y no dormir, pero pese a los retrasos conseguimos tener una versión implementada y operativa del proyecto. Compilarlo no resulta complicado, el proyecto está desarrollado bajo _Eclipse_, y he subido al repositorio directamente la carpeta _workspace_ sobre la que he trabajado.
