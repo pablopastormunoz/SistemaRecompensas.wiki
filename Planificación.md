@@ -1,3 +1,7 @@
+# _25 Enero, 2019_
+
+Presentar el proyecto en su forma definitiva.
+
 # _24 Enero, 2019_
 
 * Implementar los test de JUnit y integrar las pruebas en la configuración de Travis CI.
